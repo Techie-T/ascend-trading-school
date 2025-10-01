@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Treasure - Authentication</title>
+    <link
+      rel="shortcut icon"
+      href="./images/icons/myriad.png"
+      type="image/x-icon"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        min-height: 100vh;
+        background: #f5f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      /* Main container that holds both image and form */
+      .main-container {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 700px;
+        background-color: #fff;
+        border-radius: 20px;
+        box-shadow: 3px 10px 10px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      /* Image container - top on mobile */
+      .image-container {
+        width: 100%;
+        height: 250px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.9;
+      }
+
+      .image-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(211, 14, 14, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .image-overlay h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        text-shadow: 10px 10px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Form container */
+      .form-container {
+        flex: 1;
+        padding: 40px 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .auth-container {
+        width: 100%;
+        max-width: 450px;
+        margin: 0 auto;
+      }
+
+      .auth-header {
+        text-align: center;
+        margin-bottom: 5px;
+      }
+
+      .sign-in-header {
+        margin-bottom: 20px !important;
+      }
+      .auth-header h2 {
+        color: #5e0505;
+        font-weight: 900;
+        font-size: 2rem;
+      }
+
+      .auth-form {
+        width: 100%;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+        position: relative;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #333;
+        font-size: 14px;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e1e5e9;
+        border-radius: 10px;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        background: #f8f9fa;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: #5e0505;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      .password-input-container {
+        position: relative;
+      }
+
+      .toggle-password {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #666;
+        font-size: 18px;
+      }
+
+      .auth-btn {
+        width: 100%;
+        padding: 12px;
+        background: #5e0505;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+      }
+      .sign-up-btn {
+        margin-top: 2px !important;
+        margin-bottom: -15px;
+      }
+      .auth-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+      }
+
+      .auth-btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      .auth-links {
+        text-align: center;
+        margin-top: 20px;
+      }
+      .sign-up-link a {
+        margin-bottom: 15px;
+      }
+      .auth-links a {
+        color: #5e0505;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: text-decoration 0.5s;
+      }
+
+      .auth-links a:hover {
+        text-decoration: underline;
+      }
+
+      .error-message {
+        color: #e74c3c;
+        font-size: 12px;
+        margin-top: 5px;
+        display: none;
+      }
+
+      .success-message {
+        color: #27ae60;
+        font-size: 12px;
+        margin-top: 5px;
+        display: none;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .back-btn {
+        background: #6c757d;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+        margin-right: 10px;
+      }
+
+      .back-btn:hover {
+        background: #5a6268;
+      }
+
+      .verification-display {
+        text-align: center;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        margin: 20px 0;
+      }
+
+      .verification-display h3 {
+        color: #27ae60;
+        margin-bottom: 20px;
+      }
+
+      .verification-display p {
+        font-size: 18px;
+        font-weight: 600;
+        color: #333;
+        letter-spacing: 2px;
+      }
+
+      /* Tablet and Desktop Styles */
+      @media (min-width: 768px) {
+        .main-container {
+          flex-direction: row;
+          height: 600px;
+        }
+
+        .image-container {
+          width: 50%;
+          height: 100%;
+        }
+
+        .image-overlay h1 {
+          font-size: 3rem;
+        }
+
+        .form-container {
+          width: 50%;
+          padding: 40px;
+        }
+      }
+
+      /* Large Desktop */
+      @media (min-width: 1200px) {
+        .main-container {
+          max-width: 1100px;
+        }
+
+        .form-container {
+          padding: 80px 60px;
+        }
+      }
+
+      /* Mobile adjustments */
+      @media (max-width: 767px) {
+        body {
+          padding: 10px;
+        }
+
+        .main-container {
+          margin: 10px 0;
+        }
+
+        .image-container {
+          height: 200px;
+        }
+
+        .image-overlay h1 {
+          font-size: 2rem;
+        }
+
+        .form-container {
+          padding: 30px 20px;
+          min-height: auto;
+        }
+
+        .auth-header h2 {
+          font-size: 1.5rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .form-container {
+          padding: 20px 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Authentication Container -->
+    <div class="main-container">
+      <!-- Image Section -->
+      <div class="image-container">
+        <img src="img/banner6.JPG" alt="Ascend Trading school" />
+        <div class="image-overlay">
+          <div>
+            <h1>
+              Ascend Trading <br />
+              School
+            </h1>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Section -->
+      <div class="form-container">
+        <div class="auth-container">
+          <!-- Sign In Form -->
+          <div id="signInForm" class="auth-section">
+            <div class="auth-header sign-in-header">
+              <h2>Welcome Back!</h2>
+            </div>
+            <form class="auth-form" id="signInFormElement">
+              <div class="form-group">
+                <label for="signInUsername">Username/Email</label>
+                <input type="text" id="signInUsername" />
+                <div class="error-message" id="signInUsernameError"></div>
+              </div>
+              <div class="form-group">
+                <label for="signInPassword">Password</label>
+                <div class="password-input-container">
+                  <input type="password" id="signInPassword" />
+                  <button
+                    type="button"
+                    class="toggle-password"
+                    onclick="togglePassword('signInPassword')"
+                  >
+                    👁
+                  </button>
+                </div>
+                <div class="error-message" id="signInPasswordError"></div>
+              </div>
+              <button type="submit" class="auth-btn">Sign In</button>
+              <div class="auth-links">
+                <a href="#" onclick="showForgotPassword()">Forgot Password?</a
+                ><br /><br />
+                <a href="#" onclick="showSignUp()"
+                  >Don't have an account? Sign Up</a
+                >
+              </div>
+            </form>
+          </div>
+
+          <!-- Sign Up Form -->
+          <div id="signUpForm" class="auth-section hidden">
+            <div class="auth-header">
+              <h2>Create Account</h2>
+            </div>
+            <form class="auth-form" id="signUpFormElement">
+              <div class="form-group">
+                <label for="signUpUsername">Username</label>
+                <input type="text" id="signUpUsername" />
+                <div class="error-message" id="signUpUsernameError"></div>
+              </div>
+              <div class="form-group">
+                <label for="signUpPhone">Phone Number</label>
+                <input type="tel" id="signUpPhone" />
+                <div class="error-message" id="signUpPhoneError"></div>
+              </div>
+              <div class="form-group">
+                <label for="signUpEmail">Email Address</label>
+                <input type="email" id="signUpEmail" />
+                <div class="error-message" id="signUpEmailError"></div>
+              </div>
+              <div class="form-group">
+                <label for="signUpPassword">Password</label>
+                <div class="password-input-container">
+                  <input type="password" id="signUpPassword" />
+                  <button
+                    type="button"
+                    class="toggle-password"
+                    onclick="togglePassword('signUpPassword')"
+                  >
+                    👁
+                  </button>
+                </div>
+                <div class="error-message" id="signUpPasswordError"></div>
+              </div>
+              <div class="form-group">
+                <label for="signUpConfirmPassword">Confirm Password</label>
+                <div class="password-input-container">
+                  <input type="password" id="signUpConfirmPassword" />
+                  <button
+                    type="button"
+                    class="toggle-password"
+                    onclick="togglePassword('signUpConfirmPassword')"
+                  >
+                    👁
+                  </button>
+                </div>
+                <div
+                  class="error-message"
+                  id="signUpConfirmPasswordError"
+                ></div>
+              </div>
+              <button type="submit" class="auth-btn sign-up-btn">
+                Create Account
+              </button>
+              <div class="auth-links sign-up-link">
+                <a href="#" onclick="showSignIn()"
+                  >Already have an account? Sign In</a
+                >
+              </div>
+            </form>
+          </div>
+
+          <!-- Forgot Password Form -->
+          <div id="forgotPasswordForm" class="auth-section hidden">
+            <div class="auth-header">
+              <h2>Reset Password</h2>
+              <p>Enter your phone number to reset password</p>
+            </div>
+            <form class="auth-form" id="forgotPasswordFormElement">
+              <div class="form-group">
+                <label for="forgotPhone">Phone Number</label>
+                <input type="tel" id="forgotPhone" required />
+                <div class="error-message" id="forgotPhoneError"></div>
+              </div>
+              <div>
+                <button type="button" class="back-btn" onclick="showSignIn()">
+                  Back
+                </button>
+                <button
+                  type="submit"
+                  class="auth-btn"
+                  style="width: calc(100% - 90px)"
+                >
+                  Submit
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Verification Code Form -->
+          <div id="verificationForm" class="auth-section hidden">
+            <div class="auth-header">
+              <h2>Verification</h2>
+              <p>Enter the 6-digit verification code</p>
+            </div>
+            <form class="auth-form" id="verificationFormElement">
+              <div class="form-group">
+                <label for="verificationCode">Verification Code</label>
+                <input
+                  type="text"
+                  id="verificationCode"
+                  maxlength="6"
+                  required
+                />
+                <div class="error-message" id="verificationCodeError"></div>
+                <div class="success-message" id="verificationCodeSuccess">
+                  Code generated: <span id="generatedCode"></span>
+                </div>
+              </div>
+              <div>
+                <button
+                  type="button"
+                  class="back-btn"
+                  onclick="showForgotPassword()"
+                >
+                  Back
+                </button>
+                <button
+                  type="submit"
+                  class="auth-btn"
+                  style="width: calc(100% - 90px)"
+                >
+                  Verify
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Password Display Form -->
+          <div id="passwordDisplayForm" class="auth-section hidden">
+            <div class="auth-header">
+              <h2>Password Recovery</h2>
+              <p>Your account password</p>
+            </div>
+            <div class="auth-form">
+              <div class="verification-display">
+                <h3>Your Password:</h3>
+                <p id="displayedPassword"></p>
+              </div>
+              <button type="button" class="auth-btn" onclick="showSignIn()">
+                Back to Login
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // User storage and management
+      class UserManager {
+        constructor() {
+          this.users = this.loadUsers();
+          this.currentUser = this.loadCurrentUser();
+        }
+
+        loadUsers() {
+          const users = localStorage.getItem("treasureUsers");
+          return users ? JSON.parse(users) : [];
+        }
+
+        saveUsers() {
+          localStorage.setItem("treasureUsers", JSON.stringify(this.users));
+        }
+
+        loadCurrentUser() {
+          const currentUser = localStorage.getItem("treasureCurrentUser");
+          return currentUser ? JSON.parse(currentUser) : null;
+        }
+
+        saveCurrentUser(user) {
+          localStorage.setItem("treasureCurrentUser", JSON.stringify(user));
+          this.currentUser = user;
+        }
+
+        clearCurrentUser() {
+          localStorage.removeItem("treasureCurrentUser");
+          this.currentUser = null;
+        }
+
+        validatePassword(password) {
+          if (password.length < 8) {
+            return "Password must be at least 8 characters long";
+          }
+          if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+            return "Password must contain at least one special character";
+          }
+          return null;
+        }
+
+        userExists(email, phone, username) {
+          return this.users.find(
+            (user) =>
+              user.email === email ||
+              user.phone === phone ||
+              user.username === username
+          );
+        }
+
+        createUser(userData) {
+          const existingUser = this.userExists(
+            userData.email,
+            userData.phone,
+            userData.username
+          );
+          if (existingUser) {
+            if (existingUser.email === userData.email) {
+              return { success: false, message: "Email already registered" };
+            }
+            if (existingUser.phone === userData.phone) {
+              return {
+                success: false,
+                message: "Phone number already registered",
+              };
+            }
+            if (existingUser.username === userData.username) {
+              return { success: false, message: "Username already taken" };
+            }
+          }
+
+          const passwordError = this.validatePassword(userData.password);
+          if (passwordError) {
+            return { success: false, message: passwordError };
+          }
+
+          this.users.push({
+            ...userData,
+            createdAt: new Date().toISOString(),
+          });
+          this.saveUsers();
+          return { success: true, message: "Account created successfully" };
+        }
+
+        authenticateUser(usernameOrEmail, password) {
+          const user = this.users.find(
+            (u) =>
+              (u.username === usernameOrEmail || u.email === usernameOrEmail) &&
+              u.password === password
+          );
+          if (user) {
+            this.saveCurrentUser(user);
+            return { success: true, user };
+          }
+          return { success: false, message: "Invalid credentials" };
+        }
+
+        getUserByPhone(phone) {
+          return this.users.find((u) => u.phone === phone);
+        }
+      }
+
+      const userManager = new UserManager();
+      let currentVerificationCode = null;
+      let verificationPhone = null;
+
+      // Form management functions
+      function showSignIn() {
+        hideAllForms();
+        document.getElementById("signInForm").classList.remove("hidden");
+      }
+
+      function showSignUp() {
+        hideAllForms();
+        document.getElementById("signUpForm").classList.remove("hidden");
+      }
+
+      function showForgotPassword() {
+        hideAllForms();
+        document
+          .getElementById("forgotPasswordForm")
+          .classList.remove("hidden");
+      }
+
+      function showVerification() {
+        hideAllForms();
+        document.getElementById("verificationForm").classList.remove("hidden");
+      }
+
+      function showPasswordDisplay() {
+        hideAllForms();
+        document
+          .getElementById("passwordDisplayForm")
+          .classList.remove("hidden");
+      }
+
+      function hideAllForms() {
+        const forms = [
+          "signInForm",
+          "signUpForm",
+          "forgotPasswordForm",
+          "verificationForm",
+          "passwordDisplayForm",
+        ];
+        forms.forEach((formId) => {
+          document.getElementById(formId).classList.add("hidden");
+        });
+      }
+
+      function clearErrors() {
+        const errorMessages = document.querySelectorAll(".error-message");
+        errorMessages.forEach((error) => {
+          error.style.display = "none";
+          error.textContent = "";
+        });
+      }
+
+      function showError(elementId, message) {
+        const errorElement = document.getElementById(elementId);
+        errorElement.textContent = message;
+        errorElement.style.display = "block";
+      }
+
+      function togglePassword(inputId) {
+        const input = document.getElementById(inputId);
+        const button = input.nextElementSibling;
+
+        if (input.type === "password") {
+          input.type = "text";
+          button.textContent = "🙈";
+        } else {
+          input.type = "password";
+          button.textContent = "👁";
+        }
+      }
+
+      function generateVerificationCode() {
+        return Math.floor(100000 + Math.random() * 900000).toString();
+      }
+
+      // Event listeners
+      document
+        .getElementById("signUpFormElement")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          clearErrors();
+
+          const username = document
+            .getElementById("signUpUsername")
+            .value.trim();
+          const phone = document.getElementById("signUpPhone").value.trim();
+          const email = document.getElementById("signUpEmail").value.trim();
+          const password = document.getElementById("signUpPassword").value;
+          const confirmPassword = document.getElementById(
+            "signUpConfirmPassword"
+          ).value;
+
+          let hasError = false;
+
+          if (!username) {
+            showError("signUpUsernameError", "Username is required");
+            hasError = true;
+          }
+
+          if (!phone) {
+            showError("signUpPhoneError", "Phone number is required");
+            hasError = true;
+          }
+
+          if (!email) {
+            showError("signUpEmailError", "Email is required");
+            hasError = true;
+          }
+
+          if (!password) {
+            showError("signUpPasswordError", "Password is required");
+            hasError = true;
+          } else {
+            const passwordError = userManager.validatePassword(password);
+            if (passwordError) {
+              showError("signUpPasswordError", passwordError);
+              hasError = true;
+            }
+          }
+
+          if (password !== confirmPassword) {
+            showError("signUpConfirmPasswordError", "Passwords do not match");
+            hasError = true;
+          }
+
+          if (hasError) return;
+
+          const result = userManager.createUser({
+            username,
+            phone,
+            email,
+            password,
+          });
+
+          if (result.success) {
+            alert("Account created successfully! Please sign in.");
+            showSignIn();
+          } else {
+            if (result.message.includes("Email")) {
+              showError("signUpEmailError", result.message);
+            } else if (result.message.includes("Phone")) {
+              showError("signUpPhoneError", result.message);
+            } else if (result.message.includes("Username")) {
+              showError("signUpUsernameError", result.message);
+            } else {
+              showError("signUpPasswordError", result.message);
+            }
+          }
+        });
+
+      document
+        .getElementById("signInFormElement")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          clearErrors();
+
+          const usernameOrEmail = document
+            .getElementById("signInUsername")
+            .value.trim();
+          const password = document.getElementById("signInPassword").value;
+
+          if (!usernameOrEmail) {
+            showError("signInUsernameError", "Username or email is required");
+            return;
+          }
+
+          if (!password) {
+            showError("signInPasswordError", "Password is required");
+            return;
+          }
+
+          const result = userManager.authenticateUser(
+            usernameOrEmail,
+            password
+          );
+
+          if (result.success) {
+            alert("Login successful!");
+            window.location.href = "dashboard.html";
+          } else {
+            showError("signInPasswordError", result.message);
+          }
+        });
+
+      document
+        .getElementById("forgotPasswordFormElement")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          clearErrors();
+
+          const phone = document.getElementById("forgotPhone").value.trim();
+
+          if (!phone) {
+            showError("forgotPhoneError", "Phone number is required");
+            return;
+          }
+
+          const user = userManager.getUserByPhone(phone);
+          if (!user) {
+            showError("forgotPhoneError", "Phone number not found");
+            return;
+          }
+
+          verificationPhone = phone;
+          currentVerificationCode = generateVerificationCode();
+
+          document.getElementById("generatedCode").textContent =
+            currentVerificationCode;
+          document.getElementById("verificationCodeSuccess").style.display =
+            "block";
+
+          showVerification();
+        });
+
+      document
+        .getElementById("verificationFormElement")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          clearErrors();
+
+          const enteredCode = document
+            .getElementById("verificationCode")
+            .value.trim();
+
+          if (!enteredCode) {
+            showError("verificationCodeError", "Verification code is required");
+            return;
+          }
+
+          if (enteredCode !== currentVerificationCode) {
+            showError("verificationCodeError", "Invalid verification code");
+            return;
+          }
+
+          const user = userManager.getUserByPhone(verificationPhone);
+          document.getElementById("displayedPassword").textContent =
+            user.password;
+          showPasswordDisplay();
+        });
+
+      // Profile modal functions
+      function openProfileModal() {
+        if (!userManager.currentUser) {
+          window.location.href = "auth.html";
+          return;
+        }
+
+        const user = userManager.currentUser;
+        document.getElementById("profileAvatar").textContent = user.username
+          .charAt(0)
+          .toUpperCase();
+        document.getElementById("profileName").textContent = user.username;
+
+        const profileInfo = document.getElementById("profileInfo");
+        profileInfo.innerHTML = `
+                <div class="profile-info-item">
+                    <span class="profile-info-label">Username:</span>
+                    <span class="profile-info-value">${user.username}</span>
+                </div>
+                <div class="profile-info-item">
+                    <span class="profile-info-label">Email:</span>
+                    <span class="profile-info-value">${user.email}</span>
+                </div>
+                <div class="profile-info-item">
+                    <span class="profile-info-label">Phone:</span>
+                    <span class="profile-info-value">${user.phone}</span>
+                </div>
+                <div class="profile-info-item">
+                    <span class="profile-info-label">Member Since:</span>
+                    <span class="profile-info-value">${new Date(
+                      user.createdAt
+                    ).toLocaleDateString()}</span>
+                </div>
+            `;
+
+        document.getElementById("profileModal").style.display = "block";
+      }
+
+      function closeProfileModal() {
+        document.getElementById("profileModal").style.display = "none";
+      }
+
+      function logout() {
+        userManager.clearCurrentUser();
+        closeProfileModal();
+        showSignIn();
+      }
+
+      // Modal event listeners
+      document
+        .querySelector(".profile-close")
+        .addEventListener("click", closeProfileModal);
+
+      window.addEventListener("click", function (event) {
+        const modal = document.getElementById("profileModal");
+        if (event.target === modal) {
+          closeProfileModal();
+        }
+      });
+
+      window.addEventListener("load", function () {
+        if (userManager.currentUser) {
+          const urlParams = new URLSearchParams(window.location.search);
+          if (urlParams.get("action") === "profile") {
+            openProfileModal();
+          } else {
+            window.location.href = "dashboard.html";
+          }
+        } else {
+          showSignIn();
+        }
+      });
+
+      // Make functions available globally for HTML onclick handlers
+      window.showSignIn = showSignIn;
+      window.showSignUp = showSignUp;
+      window.showForgotPassword = showForgotPassword;
+      window.togglePassword = togglePassword;
+      window.openProfileModal = openProfileModal;
+      window.logout = logout;
+    </script>
+  </body>
+</html>

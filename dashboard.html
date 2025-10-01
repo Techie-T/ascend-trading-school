@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ascend Trading School Checkout & Dashboard</title>
+    <link rel="shortcut icon" href="img/logo.PNG" type="image/x-icon" />
+    <link rel="stylesheet" href="css/dashboardstyle.css" />
+  </head>
+  <body>
+    <!-- Main Container -->
+    <div id="appContainer">
+      <header class="header">
+        <a href="#" class="logo"
+          ><img src="img/logo.PNG" alt="Ascend Trading school logo"
+        /></a>
+
+        <nav class="desktop-nav">
+          <a href="#" onclick="showShopSection()">Home</a>
+          <a href="#" onclick="showShopSection()">Account</a>
+          <a href="#" onclick="showShopSection()">Dashboard</a>
+          <a href="#" onclick="showPurchasesDashboard()">Purchases</a>
+        </nav>
+
+        <div class="header-icons">
+          <button class="icon-btn" onclick="toggleSearch()">
+            <svg class="search-icon" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
+
+          <button class="icon-btn" onclick="toggleCart()">
+            <svg class="cart-icon" viewBox="0 0 24 24">
+              <path d="M3 3h2l.4 2m0 0L8 15h8l3-8H5.4z"></path>
+              <circle cx="9" cy="20" r="1"></circle>
+              <circle cx="20" cy="20" r="1"></circle>
+            </svg>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </button>
+
+          <button class="currency-selector" onclick="toggleCurrency()">
+            <span id="currentCurrency">NGN</span>
+            <span style="transform: rotate(90deg)">></span>
+            <div class="currency-dropdown" id="currencyDropdown">
+              <div
+                class="currency-option active"
+                onclick="selectCurrency('NGN', this)"
+              >
+                NGN
+              </div>
+              <div
+                class="currency-option"
+                onclick="selectCurrency('USD', this)"
+              >
+                USD
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <button class="menu-btn" onclick="toggleMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </header>
+
+      <!-- SHOP & PROFILE SECTIONS-->
+      <div id="shopView">
+        <section class="profile-section">
+          <div class="profile-avatar">
+            <div class="logo-text">
+              <img src="img/logo.PNG" alt="Ascend trading school logo" />
+            </div>
+          </div>
+          <h1 class="profile-title">Ascend Trading School</h1>
+          <p class="profile-description">
+            This is a demo of how it will be, feel free to check it out....
+          </p>
+          <div class="social-links">
+            <button class="social-btn">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 8v8"></path>
+                <path d="M8 12h8"></path>
+              </svg>
+            </button>
+            <button class="social-btn">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M4 4l11.733 16h4.267l-11.733-16h-4.267z"></path>
+                <path d="M4 20l6.768-6.768m2.46-2.46l6.772-6.772"></path>
+              </svg>
+            </button>
+            <button class="social-btn">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                ></path>
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <section class="shop-section">
+          <div class="shop-header">
+            <h2 class="shop-title">SHOP</h2>
+            <button class="filter-btn" onclick="toggleFilter()">
+              Filter <span id="filterText">All</span>
+              <span style="transform: rotate(90deg)">></span>
+              <div class="filter-dropdown" id="filterDropdown">
+                <div
+                  class="filter-option active"
+                  onclick="selectFilter('All', this)"
+                >
+                  All <span class="filter-checkmark">✓</span>
+                </div>
+                <div
+                  class="filter-option"
+                  onclick="selectFilter('Custom Category', this)"
+                >
+                  Custom Category <span class="filter-checkmark">✓</span>
+                </div>
+                <div
+                  class="filter-option"
+                  onclick="selectFilter('Courses', this)"
+                >
+                  Courses <span class="filter-checkmark">✓</span>
+                </div>
+                <div
+                  class="filter-option"
+                  onclick="selectFilter('Physical Products', this)"
+                >
+                  Physical Products <span class="filter-checkmark">✓</span>
+                </div>
+                <div
+                  class="filter-option"
+                  onclick="selectFilter('Ticket & Masterclass', this)"
+                >
+                  Ticket & Masterclass <span class="filter-checkmark">✓</span>
+                </div>
+                <div
+                  class="filter-option"
+                  onclick="selectFilter('Membership Course', this)"
+                >
+                  Membership Course <span class="filter-checkmark">✓</span>
+                </div>
+                <div
+                  class="filter-option"
+                  onclick="selectFilter('Digital Product (Ebooks)', this)"
+                >
+                  Digital Product (Ebooks)
+                  <span class="filter-checkmark">✓</span>
+                </div>
+                <div
+                  class="filter-option"
+                  onclick="selectFilter('Flexible Subscription', this)"
+                >
+                  Flexible Subscription <span class="filter-checkmark">✓</span>
+                </div>
+                <div
+                  class="filter-option"
+                  onclick="selectFilter('Subscription', this)"
+                >
+                  Subscription <span class="filter-checkmark">✓</span>
+                </div>
+                <div
+                  class="filter-option"
+                  onclick="selectFilter('Service', this)"
+                >
+                  Service <span class="filter-checkmark">✓</span>
+                </div>
+                <div
+                  class="filter-option"
+                  onclick="selectFilter('Stream Online Only', this)"
+                >
+                  Stream Online Only <span class="filter-checkmark">✓</span>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <h3 class="featured-title">Featured</h3>
+
+          <!--Products Grids-->
+          <div class="product-grid" id="productGrid">
+            <div
+              class="product-card"
+              data-category="Physical Products"
+              data-product='{"id": 1, "title": "Online Mentorship.", "price": {"ngn": 100000, "usd": 250}, "image": "product-1", "description": "A one on one forex mentorship at any our time of convenience for as long as 2 weeks.", "rating": 4}'
+            >
+              <div class="product-image product-2">
+                <img src="img/banner9.JPG" alt="product img" />
+              </div>
+
+              <div class="product-info">
+                <h4 class="product-title">Online Mentorship.</h4>
+                <div class="product-price" data-ngn="100000" data-usd="250">
+                  ₦ 100,000
+                </div>
+                <button
+                  class="view-details-btn"
+                  onclick="viewProductDetails(this)"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="product-card"
+              data-category="Subscription"
+              data-product='{"id": 2, "title": "Physical Mentorship", "price": {"ngn": 200000, "usd": 350}, "image": "product-2", "description": "A Physical One week meeting with me for forex Mentorship", "rating": 5}'
+            >
+              <div class="product-image product-2">
+                <img src="img/banner8.JPG" alt="Physical mentorship" />
+              </div>
+              <div class="product-info">
+                <h4 class="product-title">Physical Mentorship</h4>
+                <div class="product-price" data-ngn="200000" data-usd="350">
+                  ₦ 200000
+                </div>
+                <button
+                  class="view-details-btn"
+                  onclick="viewProductDetails(this)"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="product-card"
+              data-category="Digital Products (Ebooks)"
+              data-product='{"id": 3, "title": "How to be Profitable", "price": {"ngn": 25000, "usd": 62.5}, "image": "ebook", "description": "Digital Ebook on how to profitable in the forex market showing best strategies and risk management.", "rating": 5}'
+            >
+              <div class="product-image product-2">
+                <img src="img/banner7.JPG" alt="Profitability" />
+              </div>
+              <div class="product-info">
+                <h4 class="product-title">How to be Profitable</h4>
+                <div class="product-price" data-ngn="25000" data-usd="62.5">
+                  ₦ 25,000
+                </div>
+                <button
+                  class="view-details-btn"
+                  onclick="viewProductDetails(this)"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="product-card"
+              data-category="Digital Product (Ebooks)"
+              data-product='{"id": 4, "title": "Digital Marketing Ebook", "price": {"ngn": 20000, "usd": 58.5}, "image": "ebook", "description": "Comprehensive learning forex beginner guide to forex trading strategies and basic terms.", "rating": 4}'
+            >
+              <div class="product-image product-2">
+                <img src="img/banner6.JPG" alt="Beginner guide" />
+              </div>
+              <div class="product-info">
+                <h4 class="product-title">Forex Beginner Guide</h4>
+                <div class="product-price" data-ngn="20000" data-usd="58.5">
+                  ₦ 20,000
+                </div>
+                <button
+                  class="view-details-btn"
+                  onclick="viewProductDetails(this)"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="product-card"
+              data-category="Service"
+              data-product='{"id": 5, "title": "Forex Trading Advanced", "price": {"ngn": 300000, "usd": 325}, "image": "service", "description": "Professional class on forex trading dealing on risk management and the likes.", "rating": 5}'
+            >
+              <div class="product-image product-2">
+                <img src="img/banner5.JPG" alt="Forex Trading Advanced" />
+              </div>
+              <div class="product-info">
+                <h4 class="product-title">Forex Trading Advanced</h4>
+                <div class="product-price" data-ngn="300000" data-usd="325">
+                  ₦ 300,000
+                </div>
+                <button
+                  class="view-details-btn"
+                  onclick="viewProductDetails(this)"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="product-card"
+              data-category="Digital Product (Ebooks)"
+              data-product='{"id": 6, "title": "CandleStick Bible", "price": {"ngn": 25000, "usd": 37.5}, "image": "ebook", "description": "Learn More on the candlestick.", "rating": 4}'
+            >
+              <div class="product-image product-2">
+                <img src="img/banner3.JPG" alt="Candle Stick Bible" />
+              </div>
+              <div class="product-info">
+                <h4 class="product-title">CandleStick Bible</h4>
+                <div class="product-price" data-ngn="25000" data-usd="37.5">
+                  ₦ 25,000
+                </div>
+                <button
+                  class="view-details-btn"
+                  onclick="viewProductDetails(this)"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PURCHASES DASHBOARD SECTION-->
+      <div id="purchasesDashboard" class="purchases-dashboard">
+        <h1>Customer Dashboard</h1>
+        <div class="search-filter-bar">
+          <div class="input-group">
+            <label for="search">Search:</label>
+            <input type="text" id="search" placeholder="dd/mm/yyyy" />
+          </div>
+          <div class="input-group">
+            <label for="dateFrom">From:</label>
+            <input type="date" id="dateFrom" />
+          </div>
+          <div class="input-group">
+            <label for="dateTo">To:</label>
+            <input type="date" id="dateTo" />
+          </div>
+          <div class="input-group">
+            <label for="currencyFilter">Currency</label>
+            <select id="currencyFilter">
+              <option>All Currencies</option>
+              <option>NGN</option>
+              <option>USD</option>
+            </select>
+          </div>
+          <button class="filter-btn-purchases">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              style="display: inline-block; vertical-align: middle"
+            >
+              <polygon
+                points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"
+              ></polygon>
+            </svg>
+            Filter
+          </button>
+        </div>
+
+        <button class="export-btn">
+          Export Data in CSV
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            style="
+              display: inline-block;
+              vertical-align: middle;
+              margin-left: 0.5rem;
+            "
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </button>
+
+        <div class="purchase-table-container">
+          <table class="purchase-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Product(s)</th>
+                <th>Merchant</th>
+                <th>Total</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="purchaseTableBody">
+              <!-- Dynamically populated purchases will go here -->
+              <tr>
+                <td>1</td>
+                <td><a href="#">Sample Course</a></td>
+                <td>Selar Demo</td>
+                <td>₦ 0</td>
+                <td>Sep 15th 2025, 11:47 AM</td>
+                <td><button class="view-receipt-btn">View Receipt</button></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>
+                  <a href="#"
+                    >Ticket & Masterclass - Physical Event (Offline) + Unlimited
+                    ticket Sale</a
+                  >
+                </td>
+                <td>Selar Demo</td>
+                <td>₦ 0</td>
+                <td>Sep 15th 2025, 11:46 AM</td>
+                <td><button class="view-receipt-btn">View Receipt</button></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><a href="#">Sample Course</a></td>
+                <td>Selar Demo</td>
+                <td>₦ 0</td>
+                <td>Aug 1st 2025, 11:24 AM</td>
+                <td><button class="view-receipt-btn">View Receipt</button></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>
+                  <a href="#">Ascend Trading School Full Beginner Course</a>
+                </td>
+                <td>Ascend Trading School</td>
+                <td>₦ 0</td>
+                <td>May 3rd 2025, 1:39 AM</td>
+                <td><button class="view-receipt-btn">View Receipt</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="product-modal"
+      id="productModal"
+      onclick="closeProductModal(event)"
+    >
+      <div class="modal-content" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeProductModal()">
+          &times;
+        </button>
+        <div class="modal-image" id="modalImage"></div>
+        <div class="modal-info">
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <div class="rating-section">
+            <div class="stars" id="productRating">
+              <span class="star" data-rating="1">★</span>
+              <span class="star" data-rating="2">★</span>
+              <span class="star" data-rating="3">★</span>
+              <span class="star" data-rating="4">★</span>
+              <span class="star" data-rating="5">★</span>
+            </div>
+            <span class="rating-text" id="ratingText">(129 ratings)</span>
+          </div>
+          <p class="modal-description" id="modalDescription"></p>
+          <div class="quantity-section">
+            <div class="quantity-controls">
+              <button class="quantity-btn" onclick="changeQuantity(-1)">
+                −
+              </button>
+              <input
+                type="number"
+                class="quantity-input"
+                id="quantityInput"
+                value="1"
+                min="1"
+                onchange="validateQuantity()"
+              />
+              <button class="quantity-btn" onclick="changeQuantity(1)">
+                +
+              </button>
+            </div>
+          </div>
+          <div class="modal-price" id="modalPrice"></div>
+          <button
+            class="add-to-cart-btn"
+            onclick="addToCart()"
+            id="addToCartBtn"
+          >
+            Add to cart
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-modal" id="cartModal" onclick="closeCart(event)">
+      <div class="cart-content" onclick="event.stopPropagation()">
+        <div class="cart-header">
+          <h2 class="cart-title">My cart → Checkout</h2>
+          <button class="cart-close" onclick="closeCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+          <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="cart-summary" id="cartSummary">
+          <div class="subtotal">
+            <span class="subtotal-label">Subtotal</span>
+            <span class="subtotal-amount" id="subtotalAmount">₦ 0</span>
+          </div>
+          <button class="checkout-btn" onclick="startCheckoutFlow()">
+            Checkout →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="checkout-flow-modal"
+      id="checkoutDetailsModal"
+      onclick="closeCheckoutFlow(event)"
+    >
+      <div class="checkout-content" onclick="event.stopPropagation()">
+        <h2>Customer Details</h2>
+        <form onsubmit="processCustomerDetails(event)">
+          <div class="form-group">
+            <label for="customerName">Full Name</label>
+            <input
+              type="text"
+              id="customerName"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="customerEmail">Email Address</label>
+            <input
+              type="email"
+              id="customerEmail"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="customerPhone">Phone Number</label>
+            <input
+              type="tel"
+              id="customerPhone"
+              placeholder="Enter your phone number"
+              required
+            />
+          </div>
+          <button type="submit" class="pay-now-btn">Proceed to Payment</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 2. Payment Options Modal -->
+    <div
+      class="checkout-flow-modal"
+      id="paymentOptionsModal"
+      onclick="closeCheckoutFlow(event)"
+    >
+      <div class="checkout-content" onclick="event.stopPropagation()">
+        <h2>Select Payment Method</h2>
+        <div id="paymentTotalSummary"></div>
+
+        <div class="payment-options-grid">
+          <div
+            class="payment-option-card"
+            data-method="card"
+            onclick="selectPaymentMethod(this)"
+          >
+            <span class="payment-icon">💳</span>
+            ATM Card
+          </div>
+          <div
+            class="payment-option-card"
+            data-method="bank"
+            onclick="selectPaymentMethod(this)"
+          >
+            <span class="payment-icon">🏦</span>
+            Bank Transfer
+          </div>
+          <div
+            class="payment-option-card"
+            data-method="paypal"
+            onclick="selectPaymentMethod(this)"
+          >
+            <span class="payment-icon">🅿️</span>
+            PayPal
+          </div>
+          <div
+            class="payment-option-card"
+            data-method="paystack"
+            onclick="selectPaymentMethod(this)"
+          >
+            <span class="payment-icon">💵</span>
+            Paystack
+          </div>
+          <div
+            class="payment-option-card"
+            data-method="flutterwave"
+            onclick="selectPaymentMethod(this)"
+          >
+            <span class="payment-icon">🌊</span>
+            Flutterwave
+          </div>
+          <div
+            class="payment-option-card"
+            data-method="other"
+            onclick="selectPaymentMethod(this)"
+          >
+            <span class="payment-icon">...</span>
+            Other
+          </div>
+        </div>
+
+        <button
+          class="pay-now-btn"
+          id="payNowButton"
+          onclick="processPayment()"
+          disabled
+        >
+          Pay Now
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. Payment Confirmation Modal -->
+    <div
+      class="checkout-flow-modal"
+      id="paymentConfirmationModal"
+      onclick="closeCheckoutFlow(event)"
+    >
+      <div class="checkout-content" onclick="event.stopPropagation()">
+        <h2>Finalize Purchase</h2>
+        <div class="confirmation-box">
+          <!-- Dynamic Payment Instructions/Form goes here -->
+          <div
+            id="paymentInstructionsContainer"
+            class="payment-instructions-container"
+          >
+            <!-- Content dynamically loaded by JS -->
+          </div>
+
+          <p
+            id="confirmationMessage"
+            style="margin-top: 1rem; font-weight: 500"
+          >
+            Please complete your payment using the details above.
+          </p>
+
+          <div
+            class="countdown-timer"
+            id="countdownTimer"
+            style="margin-bottom: 1.5rem; color: #ef4444; font-weight: bold"
+          >
+            <!-- Countdown timer will appear here -->
+          </div>
+
+          <div
+            class="confirmation-checkbox-group"
+            id="confirmationCheckboxGroup"
+            onclick="document.getElementById('paymentConfirmationCheckbox').click()"
+          >
+            <input
+              type="checkbox"
+              id="paymentConfirmationCheckbox"
+              onchange="toggleDoneButton(this)"
+              disabled
+            />
+            <label for="paymentConfirmationCheckbox"
+              >I have made the payment.</label
+            >
+          </div>
+          <button
+            class="done-btn"
+            id="doneButton"
+            onclick="completePurchase()"
+            disabled
+          >
+            Done →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+      <span>✓</span>
+      <span id="toastMessage">Item added to cart!</span>
+    </div>
+
+    <div class="search-overlay" id="searchOverlay" onclick="closeSearch(event)">
+      <div class="search-container" onclick="event.stopPropagation()">
+        <button class="search-close" onclick="closeSearch()">&times;</button>
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Search products..."
+          id="searchInput"
+          onkeyup="handleSearch(event)"
+        />
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <div class="nav-menu" id="navMenu" onclick="closeMenu(event)">
+      <div class="nav-content" onclick="event.stopPropagation()">
+        <div class="nav-header">
+          <h3 class="logo">
+            <img src="img/logo.PNG" alt="Ascend trading school logo" />
+          </h3>
+          <button class="nav-close" onclick="closeMenu()">&times;</button>
+        </div>
+
+        <div class="store-home-section" onclick="goToHome()">
+          <span class="store-home-text">Store Home</span>
+          <span class="store-home-arrow">→</span>
+        </div>
+
+        <div class="nav-body">
+          <div class="nav-sectionA nav-section">
+            <div class="nav-section-title">Your Account</div>
+            <div class="user-avatar">A</div>
+          </div>
+
+          <div class="nav-section">
+            <button class="nav-item" onclick="showShopSection()">
+              Dashboard
+            </button>
+            <button class="nav-item" onclick="showPurchasesDashboard()">
+              Purchases
+            </button>
+          </div>
+
+          <div class="logout-section">
+            <button class="logout-btn" onclick="handleLogout()">Logout</button>
+          </div>
+
+          <div class="language-section">
+            <svg
+              class="language-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="m4 9 2 2 2-2"></path>
+              <path d="m20 9-2 2-2-2"></path>
+              <path d="M12 2v8"></path>
+            </svg>
+            <button class="language-selector" onclick="toggleLanguage()">
+              EN
+              <span style="transform: rotate(90deg); font-size: 12px">></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let currentCurrency = "NGN";
+      let currentFilter = "All";
+      let cart = [];
+      let currentProduct = null;
+      let checkoutTotal = 0;
+      let selectedPaymentMethod = null;
+      let customerDetails = {};
+      let countdownInterval;
+
+      function showShopSection() {
+        document.getElementById("shopView").style.display = "block";
+        document.getElementById("purchasesDashboard").style.display = "none";
+        closeMenu();
+      }
+
+      function showPurchasesDashboard() {
+        document.getElementById("shopView").style.display = "none";
+        document.getElementById("purchasesDashboard").style.display = "block";
+        closeMenu();
+      }
+
+      function formatPrice(amount, currency) {
+        if (currency === "NGN") {
+          return `₦ ${amount.toLocaleString()}`;
+        } else {
+          return `$${amount.toFixed(2)}`;
+        }
+      }
+
+      function closeCheckoutFlow(event) {
+        if (!event || event.target === event.currentTarget) {
+          document
+            .getElementById("checkoutDetailsModal")
+            .classList.remove("show");
+          document
+            .getElementById("paymentOptionsModal")
+            .classList.remove("show");
+          document
+            .getElementById("paymentConfirmationModal")
+            .classList.remove("show");
+          clearInterval(countdownInterval);
+        }
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        const toastMessage = document.getElementById("toastMessage");
+        toastMessage.textContent = message;
+        toast.classList.add("show");
+
+        setTimeout(() => {
+          toast.classList.remove("show");
+        }, 3000);
+      }
+
+      function startCheckoutFlow() {
+        if (cart.length === 0) {
+          showToast("Your cart is empty. Add products to proceed.");
+          return;
+        }
+        closeCart();
+        // Go to Customer Details Form
+        document.getElementById("checkoutDetailsModal").classList.add("show");
+      }
+
+      function processCustomerDetails(event) {
+        event.preventDefault();
+
+        customerDetails.name = document.getElementById("customerName").value;
+        customerDetails.email = document.getElementById("customerEmail").value;
+        customerDetails.phone = document.getElementById("customerPhone").value;
+
+        document
+          .getElementById("checkoutDetailsModal")
+          .classList.remove("show");
+        showPaymentOptions();
+      }
+
+      function showPaymentOptions() {
+        document.getElementById("paymentOptionsModal").classList.add("show");
+
+        const totalText = formatPrice(checkoutTotal, currentCurrency);
+        document.getElementById("paymentTotalSummary").innerHTML = `
+            <p style="text-align: center; margin-bottom: 1.5rem; font-size: 1.25rem;">
+                Total Due: <strong style="color: var(--primary-color);">${totalText}</strong>
+            </p>
+        `;
+
+        selectedPaymentMethod = null;
+        document.getElementById("payNowButton").disabled = true;
+        document
+          .querySelectorAll(".payment-option-card")
+          .forEach((card) => card.classList.remove("selected"));
+      }
+
+      function selectPaymentMethod(card) {
+        document
+          .querySelectorAll(".payment-option-card")
+          .forEach((c) => c.classList.remove("selected"));
+        card.classList.add("selected");
+        selectedPaymentMethod = card.dataset.method;
+        document.getElementById("payNowButton").disabled = false;
+      }
+
+      function processPayment() {
+        if (!selectedPaymentMethod) {
+          showToast("Please select a payment method.");
+          return;
+        }
+
+        document.getElementById("paymentOptionsModal").classList.remove("show");
+        showConfirmation(selectedPaymentMethod);
+      }
+
+      function getPaymentInstructionsHtml(method, totalAmount, currency) {
+        const totalText = formatPrice(totalAmount, currency);
+        const amountHtml = `<p style="text-align: center; font-size: 1.25rem; margin-bottom: 1.5rem;">Amount: <strong style="color: var(--primary-color);">${totalText}</strong></p>`;
+
+        switch (method) {
+          case "card":
+            return `
+                      ${amountHtml}
+                      <div class="card-form">
+                          <div class="form-group">
+                              <label for="cardNumber">ATM Card Number</label>
+                              <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required />
+                          </div>
+                          <div class="form-group" style="display: flex; gap: 1rem;">
+                              <div style="flex: 2;">
+                                  <label for="cardExpiry">Expiration Date (MM/YY)</label>
+                                  <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" required />
+                              </div>
+                              <div style="flex: 1;">
+                                  <label for="cardCvv">CVV/CVC (3 or 4 digits)</label>
+                                  <input type="text" id="cardCvv" placeholder="1234" maxlength="4" required />
+                              </div>
+                          </div>
+                          <p style="font-size: 0.85rem; color: #ef4444; margin-top: 1rem; text-align: center;">
+                              This is a simulation. Do NOT enter real card details.
+                          </p>
+                      </div>
+                  `;
+          case "bank":
+            return `
+                      ${amountHtml}
+                      <div class="transfer-details">
+                          <p style="font-weight: 600; margin-bottom: 0.5rem; color: #6d28d9;">Transfer exactly this amount to:</p>
+                          <div style="background-color: #ede9fe; padding: 1rem; border-radius: 4px; border: 1px solid #dcd0ff;">
+                              <p><strong>Bank:</strong> Ascend Pay Bank (Demo)</p>
+                              <p><strong>Account Name:</strong> ASCEND TRADING SCHOOL</p>
+                              <p><strong>Account Number:</strong> 0123456789</p>
+                          </div>
+                          <p style="font-size: 0.85rem; color: #666; margin-top: 1rem; text-align: center;">
+                              After transfer, wait 30 seconds for the 'Done' button to unlock.
+                          </p>
+                      </div>
+                  `;
+          case "paypal":
+            return `
+                      ${amountHtml}
+                      <div class="transfer-details">
+                          <p style="font-weight: 600; margin-bottom: 0.5rem; color: #6d28d9;">Send ${totalText} to our PayPal:</p>
+                          <div style="background-color: #ede9fe; padding: 1rem; border-radius: 4px; border: 1px solid #dcd0ff;">
+                              <p><strong>PayPal Email:</strong> payments@ascendtrading.co (Demo)</p>
+                          </div>
+                          <p style="font-size: 0.85rem; color: #666; margin-top: 1rem; text-align: center;">
+                              You will be redirected in a real app. Wait 30 seconds for confirmation.
+                          </p>
+                      </div>
+                  `;
+          case "paystack":
+          case "flutterwave":
+            const gatewayName =
+              method.charAt(0).toUpperCase() + method.slice(1);
+            return `
+                      ${amountHtml}
+                      <div class="transfer-details">
+                          <p style="font-weight: 600; margin-bottom: 0.5rem; color: #6d28d9;">Payment via ${gatewayName}:</p>
+                          <div style="background-color: #ede9fe; padding: 1rem; border-radius: 4px; border: 1px solid #dcd0ff;">
+                              <p>A secured payment widget will launch here.</p>
+                              <p><strong>Transaction ID:</strong> ATS-${Date.now()}</p>
+                          </div>
+                          <p style="font-size: 0.85rem; color: #666; margin-top: 1rem; text-align: center;">
+                              Wait 30 seconds for the gateway to simulate completion.
+                          </p>
+                      </div>
+                  `;
+          default:
+            return `<p style="text-align: center; color: #ef4444;">No payment method selected or instructions found.</p>`;
+        }
+      }
+
+      function startCountdown(seconds) {
+        const checkboxGroup = document.getElementById(
+          "confirmationCheckboxGroup"
+        );
+        const checkbox = document.getElementById("paymentConfirmationCheckbox");
+        const doneButton = document.getElementById("doneButton");
+        const timerDisplay = document.getElementById("countdownTimer");
+
+        checkbox.disabled = true;
+        doneButton.disabled = true;
+        checkboxGroup.classList.remove("active");
+
+        clearInterval(countdownInterval);
+
+        let timeRemaining = seconds;
+        timerDisplay.innerHTML = `<span style="color: #666;">Simulating Payment Confirmation:</span> <strong>${timeRemaining}s</strong>`;
+
+        countdownInterval = setInterval(() => {
+          timeRemaining--;
+          timerDisplay.innerHTML = `<span style="color: #666;">Simulating Payment Confirmation:</span> <strong>${timeRemaining}s</strong>`;
+
+          if (timeRemaining <= 0) {
+            clearInterval(countdownInterval);
+            timerDisplay.innerHTML = `<span style="color: var(--success-color); font-size: 1.1rem;">✅ Payment Confirmed! Please check the box.</span>`;
+            checkbox.disabled = false;
+            checkboxGroup.classList.add("active");
+            if (checkbox.checked) {
+              doneButton.disabled = false;
+            }
+          }
+        }, 1000);
+      }
+
+      function showConfirmation(method) {
+        document
+          .getElementById("paymentConfirmationModal")
+          .classList.add("show");
+
+        const instructionsContainer = document.getElementById(
+          "paymentInstructionsContainer"
+        );
+        instructionsContainer.innerHTML = getPaymentInstructionsHtml(
+          method,
+          checkoutTotal,
+          currentCurrency
+        );
+
+        startCountdown(30);
+
+        document.getElementById("paymentConfirmationCheckbox").checked = false;
+        document.getElementById("doneButton").disabled = true;
+      }
+
+      function toggleDoneButton(checkbox) {
+        const timerDisplay = document.getElementById("countdownTimer");
+        const isCountdownComplete =
+          timerDisplay.innerHTML.includes("Payment Confirmed");
+
+        document.getElementById("doneButton").disabled = !(
+          checkbox.checked && isCountdownComplete
+        );
+      }
+
+      function completePurchase() {
+        if (!document.getElementById("paymentConfirmationCheckbox").checked) {
+          showToast("Please confirm you have made the payment.");
+          return;
+        }
+
+        clearInterval(countdownInterval);
+
+        showToast("Purchase completed! Redirecting to dashboard...");
+        document
+          .getElementById("paymentConfirmationModal")
+          .classList.remove("show");
+
+        cart = [];
+        updateCartBadge();
+
+        showPurchasesDashboard();
+      }
+
+      // Currency functionality
+      function toggleCurrency() {
+        const dropdown = document.getElementById("currencyDropdown");
+        dropdown.classList.toggle("show");
+        document.addEventListener("click", function closeDropdown(e) {
+          if (!e.target.closest(".currency-selector")) {
+            dropdown.classList.remove("show");
+            document.removeEventListener("click", closeDropdown);
+          }
+        });
+      }
+
+      function selectCurrency(currency, element) {
+        currentCurrency = currency;
+        document.getElementById("currentCurrency").textContent = currency;
+        document
+          .querySelectorAll(".currency-option")
+          .forEach((opt) => opt.classList.remove("active"));
+        element.classList.add("active");
+        updateProductPrices();
+        updateCartDisplay();
+        document.getElementById("currencyDropdown").classList.remove("show");
+      }
+
+      function updateProductPrices() {
+        document.querySelectorAll(".product-price").forEach((priceElement) => {
+          const ngnPrice = priceElement.dataset.ngn;
+          const usdPrice = priceElement.dataset.usd;
+          const price =
+            currentCurrency === "NGN"
+              ? parseInt(ngnPrice)
+              : parseFloat(usdPrice);
+          priceElement.textContent = formatPrice(price, currentCurrency);
+        });
+        if (currentProduct) {
+          updateModalPrice();
+        }
+      }
+
+      function updateModalPrice() {
+        const modalPrice = document.getElementById("modalPrice");
+        const quantity =
+          parseInt(document.getElementById("quantityInput").value) || 1;
+        const price = currentProduct.price[currentCurrency.toLowerCase()];
+        const total = price * quantity;
+        modalPrice.textContent = formatPrice(total, currentCurrency);
+      }
+
+      function viewProductDetails(button) {
+        const productCard = button.closest(".product-card");
+        const productData = JSON.parse(productCard.dataset.product);
+        currentProduct = productData;
+        document.getElementById("modalTitle").textContent = productData.title;
+        document.getElementById("modalDescription").textContent =
+          productData.description;
+        document.getElementById("quantityInput").value = 1;
+
+        const modalImage = document.getElementById("modalImage");
+        const productImage = productCard.querySelector(".product-image");
+
+        modalImage.className = "modal-image";
+        modalImage.style.cssText = productImage.style.cssText;
+        modalImage.innerHTML = productImage.innerHTML;
+
+        updateRatingDisplay(productData.rating);
+        updateModalPrice();
+        document.getElementById("productModal").classList.add("show");
+      }
+
+      function viewProductDetails(button) {
+        const productCard = button.closest(".product-card");
+        const productData = JSON.parse(productCard.dataset.product);
+        currentProduct = productData;
+        document.getElementById("modalTitle").textContent = productData.title;
+        document.getElementById("modalDescription").textContent =
+          productData.description;
+        document.getElementById("quantityInput").value = 1;
+
+        const modalImage = document.getElementById("modalImage");
+        const productImage = productCard.querySelector(".product-image");
+        modalImage.className = "modal-image " + productData.image;
+        modalImage.innerHTML = getProductIcon(productData.image);
+        updateRatingDisplay(productData.rating);
+        updateModalPrice();
+        document.getElementById("productModal").classList.add("show");
+      }
+
+      function updateRatingDisplay(rating) {
+        const stars = document.querySelectorAll("#productRating .star");
+        stars.forEach((star, index) => {
+          star.classList.toggle("filled", index < rating);
+        });
+      }
+
+      function closeProductModal(event) {
+        if (
+          !event ||
+          event.target === event.currentTarget ||
+          event.target.classList.contains("modal-close")
+        ) {
+          document.getElementById("productModal").classList.remove("show");
+          currentProduct = null;
+        }
+      }
+
+      function changeQuantity(delta) {
+        const input = document.getElementById("quantityInput");
+        const newValue = Math.max(1, parseInt(input.value) + delta);
+        input.value = newValue;
+        validateQuantity();
+      }
+
+      function validateQuantity() {
+        const input = document.getElementById("quantityInput");
+        const value = parseInt(input.value);
+        if (isNaN(value) || value < 1) {
+          input.value = 1;
+        }
+        if (currentProduct) {
+          updateModalPrice();
+        }
+      }
+
+      function addToCart() {
+        if (!currentProduct) return;
+        const quantity = parseInt(
+          document.getElementById("quantityInput").value
+        );
+        const existingItem = cart.find((item) => item.id === currentProduct.id);
+
+        if (existingItem) {
+          existingItem.quantity += quantity;
+        } else {
+          cart.push({
+            ...currentProduct,
+            quantity: quantity,
+            productName: currentProduct.title,
+          });
+        }
+        updateCartBadge();
+        showToast("Item added to cart!");
+        closeProductModal();
+      }
+
+      function updateCartBadge() {
+        const badge = document.getElementById("cartBadge");
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        badge.textContent = totalItems;
+        badge.classList.toggle("show", totalItems > 0);
+      }
+
+      function toggleCart() {
+        document.getElementById("cartModal").classList.add("show");
+        updateCartDisplay();
+      }
+
+      function closeCart(event) {
+        if (
+          !event ||
+          event.target === event.currentTarget ||
+          event.target.classList.contains("cart-close")
+        ) {
+          document.getElementById("cartModal").classList.remove("show");
+        }
+      }
+
+      function updateCartDisplay() {
+        const cartItems = document.getElementById("cartItems");
+        const subtotalAmount = document.getElementById("subtotalAmount");
+        const checkoutButton = document.querySelector(".checkout-btn");
+
+        if (cart.length === 0) {
+          cartItems.innerHTML =
+            '<div class="empty-cart" style="text-align: center; color: #999; padding: 2rem;">Your cart is empty</div>';
+          subtotalAmount.textContent = formatPrice(0, currentCurrency);
+          checkoutButton.disabled = true;
+          return;
+        }
+
+        checkoutButton.disabled = false;
+
+        let html = "";
+        let subtotal = 0;
+
+        cart.forEach((item, index) => {
+          const price = item.price[currentCurrency.toLowerCase()];
+          const itemTotal = price * item.quantity;
+          subtotal += itemTotal;
+
+          const formattedPrice = formatPrice(price, currentCurrency);
+
+          html += `
+                    <div class="cart-item">
+                        <div class="cart-item-image ${item.image}">
+                            ${getProductIcon(item.image)}
+                        </div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-title">${item.title}</div>
+                            <div class="cart-item-price">${formattedPrice}</div>
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn" onclick="updateCartItemQuantity(${index}, -1)">−</button>
+                                <span>${item.quantity}</span>
+                                <button class="quantity-btn" onclick="updateCartItemQuantity(${index}, 1)">+</button>
+                            </div>
+                        </div>
+                        <button class="remove-item" style="background: none; border: none; font-size: 1.2rem; color: #ef4444; cursor: pointer;" onclick="removeFromCart(${index})">×</button>
+                    </div>
+                `;
+        });
+
+        cartItems.innerHTML = html;
+        subtotalAmount.textContent = formatPrice(subtotal, currentCurrency);
+        checkoutTotal = subtotal;
+      }
+
+      function getProductIcon(imageType) {
+        const icons = {
+          "product-1":
+            '<div class="package-icon" style="border: none;"><span style="font-size: 24px;"> <img class="preorder" src="img/banner9.jpg"></span></div>',
+          "product-2":
+            '<div class="subscription-icon" style="border: none;"><span style="font-size: 24px;"><img class="preorder" src="img/banner8.jpg"></span></div>',
+          course:
+            '<div style="font-size: 24px;"><img class="preorder" src="img/banner7.jpg"></div>',
+          ebook:
+            '<div style="font-size: 24px;"><img class="preorder" src="img/banner6.jpg"></div>',
+          service:
+            '<div style="font-size: 24px;"><img class="preorder" src="img/banner5.jpg"></div>',
+          masterclass:
+            '<div style="font-size: 24px;"><img class="preorder" src="img/banner3.jpg"></div>',
+        };
+        return icons[imageType] || '<div style="font-size: 24px;">📦</div>';
+      }
+
+      function updateCartItemQuantity(index, delta) {
+        cart[index].quantity = Math.max(1, cart[index].quantity + delta);
+        updateCartBadge();
+        updateCartDisplay();
+      }
+
+      function removeFromCart(index) {
+        cart.splice(index, 1);
+        updateCartBadge();
+        updateCartDisplay();
+        showToast("Item removed from cart!");
+      }
+
+      function toggleFilter() {
+        const dropdown = document.getElementById("filterDropdown");
+        dropdown.classList.toggle("show");
+        document.addEventListener("click", function closeDropdown(e) {
+          if (!e.target.closest(".filter-btn")) {
+            dropdown.classList.remove("show");
+            document.removeEventListener("click", closeDropdown);
+          }
+        });
+      }
+
+      function selectFilter(filter, element) {
+        currentFilter = filter;
+        document.getElementById("filterText").textContent = filter;
+        document
+          .querySelectorAll(".filter-option")
+          .forEach((opt) => opt.classList.remove("active"));
+        element.classList.add("active");
+        filterProducts(filter);
+        document.getElementById("filterDropdown").classList.remove("show");
+      }
+
+      function filterProducts(category) {
+        const products = document.querySelectorAll(".product-card");
+        let visibleCount = 0;
+        products.forEach((product) => {
+          const productCategory = product.dataset.category;
+          if (category === "All" || productCategory === category) {
+            product.style.display = "block";
+            visibleCount++;
+          } else {
+            product.style.display = "none";
+          }
+        });
+
+        const existingMessage = document.getElementById("noProductsMessage");
+        if (existingMessage) {
+          existingMessage.remove();
+        }
+
+        if (visibleCount === 0) {
+          const message = document.createElement("div");
+          message.id = "noProductsMessage";
+          message.style.cssText = `
+                    text-align: center;
+                    padding: 3rem;
+                    color: #666;
+                    font-size: 18px;
+                    grid-column: 1 / -1;
+                `;
+          message.textContent = `No products found in "${category}" category.`;
+          document.getElementById("productGrid").appendChild(message);
+        }
+      }
+
+      // Initial call to set up currency and prices
+      updateProductPrices();
+      showShopSection();
+      updateCartBadge();
+
+      function toggleSearch() {
+        const overlay = document.getElementById("searchOverlay");
+        overlay.classList.add("show");
+        document.getElementById("searchInput").focus();
+      }
+
+      function closeSearch(event) {
+        if (
+          !event ||
+          event.target === event.currentTarget ||
+          event.target.classList.contains("search-close")
+        ) {
+          const overlay = document.getElementById("searchOverlay");
+          overlay.classList.remove("show");
+          document.getElementById("searchInput").value = "";
+        }
+      }
+
+      function handleSearch(event) {
+        const query = event.target.value.toLowerCase();
+        const products = document.querySelectorAll(".product-card");
+
+        if (event.key === "Enter") {
+          closeSearch();
+          let visibleCount = 0;
+          products.forEach((product) => {
+            const title = product
+              .querySelector(".product-title")
+              .textContent.toLowerCase();
+            if (query === "" || title.includes(query)) {
+              product.style.display = "block";
+              visibleCount++;
+            } else {
+              product.style.display = "none";
+            }
+          });
+
+          if (query !== "") {
+            document.getElementById("filterText").textContent =
+              "Search Results";
+            document
+              .querySelectorAll(".filter-option")
+              .forEach((opt) => opt.classList.remove("active"));
+          }
+
+          const existingMessage = document.getElementById("noProductsMessage");
+          if (existingMessage) {
+            existingMessage.remove();
+          }
+
+          if (visibleCount === 0 && query !== "") {
+            const message = document.createElement("div");
+            message.id = "noProductsMessage";
+            message.style.cssText = `
+                        text-align: center;
+                        padding: 3rem;
+                        color: #666;
+                        font-size: 18px;
+                        grid-column: 1 / -1;
+                    `;
+            message.textContent = `No products found for "${query}".`;
+            document.getElementById("productGrid").appendChild(message);
+          }
+        }
+      }
+
+      function toggleMenu() {
+        const menu = document.getElementById("navMenu");
+        menu.style.display = "block";
+        setTimeout(() => menu.classList.add("open"), 10);
+      }
+
+      function closeMenu(event) {
+        if (
+          !event ||
+          event.target === event.currentTarget ||
+          event.target.classList.contains("nav-close")
+        ) {
+          const menu = document.getElementById("navMenu");
+          menu.classList.remove("open");
+          setTimeout(() => (menu.style.display = "none"), 300);
+        }
+      }
+
+      function goToHome() {
+        showShopSection();
+        closeMenu();
+      }
+
+      function handleLogout() {
+        console.log("Logging out user");
+        closeMenu();
+      }
+
+      function toggleLanguage() {
+        console.log("Toggle language");
+      }
+
+      // Rating interaction (all fine)
+      const stars = document.querySelectorAll("#productRating .star");
+      let userRating = 0;
+
+      stars.forEach((star) => {
+        star.addEventListener("mouseenter", function () {
+          const rating = parseInt(this.dataset.rating);
+          highlightStars(rating);
+        });
+
+        star.addEventListener("mouseleave", function () {
+          highlightStars(
+            userRating || (currentProduct ? currentProduct.rating : 0)
+          );
+        });
+
+        star.addEventListener("click", function () {
+          userRating = parseInt(this.dataset.rating);
+          highlightStars(userRating);
+          showToast(`Rated ${userRating} star${userRating !== 1 ? "s" : ""}!`);
+        });
+      });
+
+      function highlightStars(rating) {
+        stars.forEach((star, index) => {
+          star.classList.remove("filled", "hover");
+          if (index < rating) {
+            star.classList.add("filled");
+          }
+        });
+      }
+
+      // Initialization and cleanup listeners
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".product-card").forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            this.style.transform = "translateY(-8px)";
+          });
+
+          card.addEventListener("mouseleave", function () {
+            this.style.transform = "translateY(0)";
+          });
+        });
+
+        const observerOptions = {
+          threshold: 0.1,
+          rootMargin: "0px 0px -50px 0px",
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = "1";
+              entry.target.style.transform = "translateY(0)";
+            }
+          });
+        }, observerOptions);
+
+        document.querySelectorAll(".product-card").forEach((card) => {
+          card.style.opacity = "0";
+          card.style.transform = "translateY(20px)";
+          card.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+          observer.observe(card);
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") {
+            closeProductModal();
+            closeCart();
+            closeSearch();
+            closeMenu();
+            closeCheckoutFlow();
+          }
+        });
+
+        const modals = [
+          "productModal",
+          "cartModal",
+          "searchOverlay",
+          "navMenu",
+          "checkoutDetailsModal",
+          "paymentOptionsModal",
+          "paymentConfirmationModal",
+        ];
+        modals.forEach((modalId) => {
+          const modal = document.getElementById(modalId);
+          if (modal) {
+            const observer = new MutationObserver(function (mutations) {
+              mutations.forEach(function (mutation) {
+                if (mutation.attributeName === "class") {
+                  const isOpen =
+                    modal.classList.contains("show") ||
+                    modal.classList.contains("open");
+                  if (modalId !== "navMenu") {
+                    document.body.style.overflow = isOpen ? "hidden" : "";
+                  }
+                }
+              });
+            });
+            observer.observe(modal, { attributes: true });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
